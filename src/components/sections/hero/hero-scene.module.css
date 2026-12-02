@@ -1,0 +1,41 @@
+@media (width < 64rem), (prefers-reduced-motion: reduce) {
+  .curtain {
+    clip-path: none !important;
+  }
+
+  .photo,
+  .copy {
+    transform: none !important;
+  }
+
+  .copy {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
+.copy:has(:focus-visible) {
+  transform: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.titleLine {
+  display: inline-block;
+}
+
+@media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+  .titleLine {
+    animation: rise 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1 > span + span > .titleLine {
+    animation-delay: 0.08s;
+    animation-fill-mode: backwards;
+  }
+}
+
+@keyframes rise {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

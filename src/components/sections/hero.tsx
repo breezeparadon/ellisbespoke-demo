@@ -1,4 +1,48 @@
-// STUB — replaced by the owning ticket.
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { hero } from "@/content/home";
+import { HeroScene } from "./hero/hero-scene";
+import styles from "./hero/hero-scene.module.css";
+
 export function Hero() {
-  return null;
+  const titleId = `${hero.id}-title`;
+  const titleLines = hero.h1.split(/(?<=,) /);
+
+  return (
+    <section id={hero.id} aria-labelledby={titleId} className="bg-ink text-paper">
+      <HeroScene
+        photo={
+          <>
+            <Image
+              src={hero.image.src}
+              alt={hero.image.alt}
+              width={hero.image.width}
+              height={hero.image.height}
+              preload
+              sizes="100vw"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-ink/95 via-ink/60 to-ink/10" />
+          </>
+        }
+      >
+        <p className="eyebrow mb-5 text-paper">{hero.kicker}</p>
+        <h1 id={titleId} className="font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] text-paper">
+          {titleLines.map((line) => (
+            <span key={line} className="block overflow-hidden pb-[0.08em]">
+              <span className={styles.titleLine}>{line}</span>{" "}
+            </span>
+          ))}
+        </h1>
+        <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper sm:max-w-none sm:text-base">{hero.sub}</p>
+        <a
+          href={hero.cta.href}
+          className="group mt-7 inline-flex min-h-12 items-center gap-5 rounded-full bg-paper px-6 text-sm font-semibold text-ink hover:bg-sand focus-visible:outline-offset-4 focus-visible:outline-paper"
+        >
+          {hero.cta.label}
+          <ArrowRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+        </a>
+      </HeroScene>
+    </section>
+  );
 }
