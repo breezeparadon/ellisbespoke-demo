@@ -154,6 +154,7 @@ export const community = {
   id: "elliswoman",
   eyebrow: "#ELLISWOMAN",
   heading: "Your size is just the starting point", // h2
+  chip: "Instagram", // always-visible label on each tile (with InstagramIcon)
   body: "ELLIS TO YOU brings ELLIS's expertise in women's tailoring online. Choose your style, size, fabric and details — selected designs also let you fine-tune key proportions before your piece is made to order.",
   posts: [
     { href: "https://www.instagram.com/p/DSuil7GAeO9/", image: { src: `${IMG}/home/social-link1.webp`, alt: "#ELLISWOMAN on Instagram — look 1", width: 1047, height: 1587 } },
