@@ -1,0 +1,109 @@
+.dock {
+  opacity: 0;
+}
+
+.dock[data-visible="true"] {
+  opacity: 1;
+}
+
+.shadow {
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+@media (width < 64rem) {
+  .dock:not([data-open="true"]) .panel {
+    visibility: hidden;
+  }
+
+  .item > a {
+    box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+}
+
+@media (width >= 64rem) {
+  .panel {
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+
+  .item + .item::before {
+    display: block;
+    height: 1px;
+    margin-inline: 10px;
+    background: color-mix(in srgb, var(--light-green) 15%, transparent);
+    content: "";
+  }
+
+  .chip {
+    opacity: 0;
+  }
+
+  .item > a:is(:hover, :focus-visible) .chip {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dock {
+    transform: translateY(24px);
+    transition: transform 350ms var(--ease-expo), opacity 350ms var(--ease-expo);
+  }
+
+  .dock[data-visible="true"] {
+    transform: translateY(0);
+  }
+
+  .item {
+    --stagger-index: 0;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .item:nth-child(2) {
+    --stagger-index: 1;
+  }
+
+  .item:nth-child(3) {
+    --stagger-index: 2;
+  }
+
+  .item:nth-child(4) {
+    --stagger-index: 3;
+  }
+
+  @media (width < 64rem) {
+    .dock[data-open="true"] .item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: transform 350ms var(--ease-expo), opacity 350ms var(--ease-expo);
+      transition-delay: calc(40ms * var(--stagger-index));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .dock[data-visible="true"] .item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: transform 350ms var(--ease-expo), opacity 350ms var(--ease-expo);
+      transition-delay: calc(100ms + 50ms * var(--stagger-index));
+    }
+
+    .dock[data-visible="true"] .spark {
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .chip {
+      transform: translateX(8px);
+      transition: transform 250ms var(--ease-expo), opacity 250ms var(--ease-expo);
+    }
+
+    .item > a:is(:hover, :focus-visible) .chip {
+      transform: translateX(0);
+    }
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}

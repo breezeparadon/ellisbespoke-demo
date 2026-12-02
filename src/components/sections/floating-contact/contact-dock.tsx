@@ -1,11 +1,13 @@
 "use client";
 
-import { ChevronUp } from "lucide-react";
+import { MessageCircleMore, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import styles from "./contact-dock.module.css";
 
 export function ContactDock({ label, children }: { label: string; children: ReactNode }) {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
+  const dock = useRef<HTMLDivElement>(null);
   const threshold = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const listId = useId();
@@ -28,46 +30,74 @@ export function ContactDock({ label, children }: { label: string; children: Reac
       update();
     }
 
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const resetMenu = () => setOpen(false);
+
     measure();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", measure);
+    desktop.addEventListener("change", resetMenu);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", measure);
+      desktop.removeEventListener("change", resetMenu);
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+
+    function close() {
+      setOpen(false);
+      trigger.current?.focus({ preventScroll: true });
+    }
+
+    function onClick(event: MouseEvent) {
+      if (event.target instanceof Node && !dock.current?.contains(event.target)) close();
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+
+      event.preventDefault();
+      close();
+    }
+
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
     <div
+      ref={dock}
       data-visible={visible}
       data-open={open}
-      className="group pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 flex flex-col items-end gap-3 opacity-0 motion-safe:translate-y-3 motion-safe:transition-[translate,opacity] motion-safe:duration-350 motion-safe:ease-expo data-[visible=true]:opacity-100 motion-safe:data-[visible=true]:translate-y-0"
+      className={`${styles.dock} group fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 lg:right-[max(1.5rem,env(safe-area-inset-right))] lg:bottom-[max(1.5rem,env(safe-area-inset-bottom))]`}
       inert={!visible}
-      onKeyDown={(event) => {
-        if (event.key !== "Escape" || !open || !trigger.current?.getClientRects().length) return;
-        event.stopPropagation();
-        setOpen(false);
-        trigger.current.focus();
-      }}
     >
       <span ref={threshold} aria-hidden="true" className="pointer-events-none invisible absolute h-[60svh]" />
-      <ul
-        id={listId}
-        className="flex flex-col items-center gap-2 self-end [&_a]:pointer-events-auto max-lg:mr-1 max-lg:invisible max-lg:opacity-0 motion-safe:max-lg:translate-y-2 motion-safe:transition-[translate,opacity,visibility] motion-safe:duration-350 motion-safe:ease-expo max-lg:group-data-[open=true]:visible max-lg:group-data-[open=true]:opacity-100 motion-safe:max-lg:group-data-[open=true]:translate-y-0"
-      >
-        {children}
-      </ul>
       <button
         ref={trigger}
         type="button"
         aria-controls={listId}
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className="pointer-events-auto inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-semibold text-deep-blue shadow-sm hover:bg-deep-blue hover:text-light-green lg:hidden"
+        className={`${styles.shadow} relative grid size-14 place-items-center rounded-full bg-deep-blue text-light-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-blue lg:hidden`}
       >
-        {label}
-        <ChevronUp aria-hidden="true" className="size-4 group-data-[open=true]:rotate-180 motion-safe:transition-transform" />
+        <span className="sr-only">{label}</span>
+        <MessageCircleMore aria-hidden="true" className="col-start-1 row-start-1 size-6 group-data-[open=true]:rotate-45 group-data-[open=true]:opacity-0 motion-safe:transition-[rotate,opacity] motion-safe:duration-250 motion-safe:ease-expo" />
+        <X aria-hidden="true" className="col-start-1 row-start-1 size-6 -rotate-45 opacity-0 group-data-[open=true]:rotate-0 group-data-[open=true]:opacity-100 motion-safe:transition-[rotate,opacity] motion-safe:duration-250 motion-safe:ease-expo" />
       </button>
+      <div className={`${styles.panel} max-lg:absolute max-lg:right-1 max-lg:bottom-full max-lg:mb-3 lg:rounded-full lg:bg-deep-blue lg:p-1.5`}>
+        <span aria-hidden="true" className={`${styles.spark} mx-auto mt-1.5 mb-1.5 hidden size-1.5 rounded-full bg-orange lg:block`} />
+        <ul id={listId} className="flex flex-col gap-2 lg:gap-0">
+          {children}
+        </ul>
+      </div>
     </div>
   );
 }
