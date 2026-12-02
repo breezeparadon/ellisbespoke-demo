@@ -54,7 +54,9 @@ export function RevealStack({
   const y = useTransform(p, [0, 1], [48, 0]);
 
   return (
-    <div className="relative">
+    // overflow-clip (not hidden: that would break sticky) keeps the slot's ::before
+    // from poking out above the wrapper when the slot is pushed up to its top.
+    <div className="relative overflow-clip">
       <motion.div
         ref={top}
         className="relative z-10 bg-paper"
