@@ -13,11 +13,16 @@ export function About() {
       <AboutScene
         wordmark={about.wordmark}
         paragraphs={about.body}
-        heading={<SectionHeading id={titleId} eyebrow={about.tagline} heading={about.heading} />}
+        heading={
+          <>
+            <div aria-hidden="true" className="mb-3 h-[2px] w-12 bg-orange" />
+            <SectionHeading id={titleId} eyebrow={about.tagline} heading={about.heading} />
+          </>
+        }
         action={
           <a
             href={about.more.href}
-            className="group inline-flex min-h-12 items-center gap-5 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper hover:bg-petrol"
+            className="group inline-flex min-h-12 items-center gap-5 rounded-full bg-deep-blue px-6 py-3 text-sm font-medium text-paper hover:bg-ink"
           >
             {about.more.label}
             <ArrowRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />

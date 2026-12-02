@@ -84,7 +84,7 @@ export function CollectionRail({ heading, children }: { heading: ReactNode; chil
           {pinned && (
             <div aria-hidden="true" className="mt-9 h-px max-w-40 bg-line">
               <motion.div
-                className="h-full origin-left bg-petrol"
+                className="h-full origin-left bg-orange"
                 style={{ scaleX: scrollYProgress }}
               />
             </div>

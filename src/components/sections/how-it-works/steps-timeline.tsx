@@ -91,20 +91,20 @@ function TimelineStep({
       {index < lastIndex && (
         <>
           <span aria-hidden className="absolute top-5 left-5 h-full w-px bg-line lg:hidden">
-            <motion.span className="block size-full origin-top bg-ink motion-reduce:transform-none!" style={{ scaleY: reducedMotion ? 1 : fillY }} />
+            <motion.span className="block size-full origin-top bg-deep-blue motion-reduce:transform-none!" style={{ scaleY: reducedMotion ? 1 : fillY }} />
           </span>
           <span aria-hidden className="absolute top-5 left-5 hidden h-px w-full bg-line lg:block">
-            <motion.span className="block size-full origin-left bg-ink motion-reduce:transform-none!" style={{ scaleX: reducedMotion ? 1 : fillX }} />
+            <motion.span className="block size-full origin-left bg-deep-blue motion-reduce:transform-none!" style={{ scaleX: reducedMotion ? 1 : fillX }} />
           </span>
         </>
       )}
       <span
         aria-hidden
-        className="absolute top-0 left-0 grid size-10 place-items-center rounded-full border border-line bg-paper text-xs font-medium text-petrol tabular-nums"
+        className="absolute top-0 left-0 grid size-10 place-items-center rounded-full border border-line bg-paper text-xs font-medium text-deep-blue tabular-nums"
       >
         {String(index + 1).padStart(2, "0")}
         <motion.span
-          className="absolute inset-[-1px] grid place-items-center rounded-full bg-ink text-paper [opacity:var(--fill-mobile)] lg:[opacity:var(--fill-desktop)] motion-reduce:opacity-100!"
+          className="absolute inset-[-1px] grid place-items-center rounded-full bg-deep-blue text-light-green [opacity:var(--fill-mobile)] lg:[opacity:var(--fill-desktop)] motion-reduce:opacity-100!"
           style={{
             "--fill-desktop": reducedMotion ? 1 : desktopFilled,
             "--fill-mobile": reducedMotion ? 1 : mobileFilled,

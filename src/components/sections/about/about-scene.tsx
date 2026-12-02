@@ -77,7 +77,7 @@ export function AboutScene({ wordmark, paragraphs, heading, action, collage, scr
     <div ref={scene}>
       <div ref={letters} aria-hidden="true" className="border-b border-line pb-3 lg:pb-5">
         <motion.div
-          className="overflow-hidden text-center text-[clamp(6rem,18vw,17rem)] leading-[0.88] font-semibold tracking-[0.04em] text-ink lg:motion-safe:[@media(scripting:enabled)]:translate-x-(--wordmark-x)"
+          className="overflow-hidden text-center text-[clamp(6rem,18vw,17rem)] leading-[0.88] font-semibold tracking-[0.04em] text-deep-blue lg:motion-safe:[@media(scripting:enabled)]:translate-x-(--wordmark-x)"
           style={{ "--wordmark-x": wordmarkX } as MotionStyle}
         >
           {Array.from(wordmark, (letter, index) => (

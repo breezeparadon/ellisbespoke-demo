@@ -66,12 +66,12 @@ export function ExperienceStack({ heading, frames }: {
         <div className="max-w-[29rem]">{heading}</div>
         <div className="mt-8 hidden max-w-[26rem] border-t border-line pt-5 [@media(scripting:enabled)]:lg:motion-safe:block">
           <p aria-hidden="true" className="mb-5 flex items-baseline gap-2 text-sm text-stone tabular-nums">
-            <span className="font-display text-3xl leading-none text-ink">{formatNumber(active + 1)}</span>
+            <span className="font-display text-3xl leading-none text-deep-blue">{formatNumber(active + 1)}</span>
             <span>/ {formatNumber(frames.length)}</span>
           </p>
           <ul aria-hidden="true" className="space-y-3">
             {frames.map(({ title }, index) => (
-              <li key={title} className={cn("border-l pl-3", active === index ? "border-petrol text-ink" : "border-line text-stone")}>
+              <li key={title} className={cn("border-l pl-3", active === index ? "border-orange text-ink" : "border-line text-stone")}>
                 <p className="text-sm leading-snug font-medium">{title}</p>
               </li>
             ))}

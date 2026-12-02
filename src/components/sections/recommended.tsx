@@ -24,7 +24,7 @@ export function Recommended() {
             <SectionHeading id={`${id}-title`} eyebrow={eyebrow} heading={heading} />
             <a
               href={more.href}
-              className="group mt-6 inline-flex min-h-11 w-fit items-center gap-3 border-b border-line text-sm font-medium hover:border-petrol hover:text-petrol"
+              className="group mt-6 inline-flex min-h-11 w-fit items-center gap-3 border-b border-line text-sm font-medium hover:border-deep-blue hover:text-deep-blue"
             >
               {more.label}
               <ArrowRight
@@ -53,7 +53,7 @@ export function Recommended() {
                   />
                 </RailImage>
                 <div className="px-1 pt-4">
-                  <p className="eyebrow mb-2">{type}</p>
+                  <p className="eyebrow mb-2 text-deep-blue">{type}</p>
                   <h3
                     id={nameId}
                     className="font-display text-xl decoration-1 underline-offset-4 group-hover:underline group-focus-visible:underline"

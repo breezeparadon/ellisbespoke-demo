@@ -63,7 +63,7 @@ export function ContactDock({ label, children }: { label: string; children: Reac
         aria-controls={listId}
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className="pointer-events-auto inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-paper shadow-sm lg:hidden"
+        className="pointer-events-auto inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-semibold text-deep-blue shadow-sm hover:bg-deep-blue hover:text-light-green lg:hidden"
       >
         {label}
         <ChevronUp aria-hidden="true" className="size-4 group-data-[open=true]:rotate-180 motion-safe:transition-transform" />

@@ -31,7 +31,7 @@ export function PartnerDrift({ children }: { children: ReactNode }) {
         aria-label="Pause logo animation"
         aria-pressed={paused}
         onClick={() => setPaused((current) => !current)}
-        className="mx-auto mt-3 grid size-11 place-items-center rounded-full border border-line text-stone hover:text-petrol"
+        className="mx-auto mt-3 grid size-11 place-items-center rounded-full border border-deep-blue text-deep-blue"
       >
         {paused ? <Play aria-hidden="true" className="size-4" /> : <Pause aria-hidden="true" className="size-4" />}
       </button>

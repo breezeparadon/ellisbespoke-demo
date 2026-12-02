@@ -37,7 +37,7 @@ export function Hero() {
         <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper sm:max-w-none sm:text-base">{hero.sub}</p>
         <a
           href={hero.cta.href}
-          className="group mt-7 inline-flex min-h-12 items-center gap-5 rounded-full bg-paper px-6 text-sm font-semibold text-ink hover:bg-sand focus-visible:outline-offset-4 focus-visible:outline-paper"
+          className="group mt-7 inline-flex min-h-12 items-center gap-5 rounded-full bg-paper px-6 text-sm font-semibold text-ink hover:bg-light-green hover:text-deep-blue focus-visible:outline-offset-4 focus-visible:outline-paper"
         >
           {hero.cta.label}
           <ArrowRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />

@@ -3,6 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { useEffect, useState } from "react";
+import { EllisLogo } from "@/components/shared/ellis-logo";
 import { nav, site } from "@/content/home";
 
 const links = [...nav.left, ...nav.right];
@@ -31,7 +32,10 @@ export function MobileMenu() {
         >
           <div className="container-page">
             <div className="flex h-[4.5rem] items-center justify-between border-b border-line">
-              <Dialog.Title className="font-sans text-2xl font-semibold tracking-[0.04em]">{site.name}</Dialog.Title>
+              <Dialog.Title>
+                <span className="sr-only">{site.name}</span>
+                <EllisLogo aria-hidden="true" className="h-[18px] w-auto text-deep-blue" />
+              </Dialog.Title>
               <Dialog.Close aria-label="Close menu" className={iconButton}>
                 <X aria-hidden="true" className="size-5" />
               </Dialog.Close>
@@ -41,7 +45,7 @@ export function MobileMenu() {
                 {links.map(({ href, label }) => (
                   <li key={href} className="border-b border-line">
                     <Dialog.Close asChild>
-                      <a href={href} className="block py-2 font-display text-[clamp(1.75rem,5vw,2.5rem)] leading-tight hover:text-petrol">
+                      <a href={href} className="block py-2 font-display text-[clamp(1.75rem,5vw,2.5rem)] leading-tight decoration-orange decoration-2 underline-offset-4 hover:underline focus-visible:underline active:underline">
                         {label}
                       </a>
                     </Dialog.Close>
