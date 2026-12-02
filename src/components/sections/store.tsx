@@ -36,7 +36,7 @@ export function Store() {
 
             return (
               <a
-                key={href}
+                key={label}
                 href={href}
                 target={isDirections ? "_blank" : undefined}
                 rel={isDirections ? "noopener" : undefined}

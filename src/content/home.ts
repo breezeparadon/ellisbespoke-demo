@@ -8,7 +8,7 @@
  * Eyebrows / taglines / kickers are <p>, never headings. Wordmarks are decorative (aria-hidden).
  */
 
-const SHOP = "https://www.ellisbespoke.com/en/shop";
+const SHOP = "#";
 const IMG = "/images";
 
 export type Link = { label: string; href: string };
@@ -43,9 +43,9 @@ export const nav = {
   left: [
     { label: "Home", href: "#top" },
     { label: "Shop", href: SHOP },
-    { label: "Blazers", href: `${SHOP}?category=blazer` },
-    { label: "Vests", href: `${SHOP}?category=vest` },
-    { label: "Find my style", href: "https://www.ellisbespoke.com/quiz" },
+    { label: "Blazers", href: SHOP },
+    { label: "Vests", href: SHOP },
+    { label: "Find my style", href: "#" },
   ] satisfies Link[],
   right: [
     { label: "About us", href: "#about" },
@@ -68,10 +68,10 @@ export const hero = {
 };
 
 export type Product = { name: string; type: "Blazer" | "Vest"; href: string; image: Img };
-const product = (id: string, file: string, name: string, type: Product["type"], alt: string): Product => ({
+const product = (_id: string, file: string, name: string, type: Product["type"], alt: string): Product => ({
   name,
   type,
-  href: `${SHOP}/${id}`,
+  href: SHOP,
   image: { src: `${IMG}/products/${file}.jpg`, alt, width: 1292, height: 1709 },
 });
 
@@ -111,7 +111,7 @@ export const about = {
     "At Ellis, we believe a suit should do more than fit — it should reflect who you are. Every pattern is designed exclusively for women, not altered from menswear, and every stitch carries intention. To us, a suit isn't just clothing. It's confidence, elegance, and the power to walk your own path.",
     "The best part? You're part of the process. From fabric and fit to every tailored detail, each Ellis suit is co-created with you. Whether made-to-order or ready-to-wear, it's crafted with masterful precision — so when you put it on, it's not just a suit that fits. It's yours, in every sense of the word.",
   ],
-  more: { label: "Read our story", href: "https://www.ellisbespoke.com/en/about" } satisfies Link,
+  more: { label: "Read our story", href: "#" } satisfies Link,
   image: { src: `${IMG}/home/short-about-section.webp`, alt: "ELLIS lookbook collage: pinstripe, burgundy and ivory blazers designed for women", width: 1020, height: 1201 } satisfies Img,
   script: { src: `${IMG}/home/empowering-abstract-text.png`, alt: "", width: 2608, height: 278 } satisfies Img, // decorative
 };

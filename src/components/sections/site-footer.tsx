@@ -17,7 +17,7 @@ export function SiteFooter() {
             <nav aria-label={site.legalName}>
               <ul className="flex flex-wrap gap-x-5 text-xs font-semibold uppercase tracking-wider lg:justify-end">
                 {[...nav.left, ...nav.right].map(({ href, label }) => (
-                  <li key={href}><a href={href} className={footerLink}>{label}</a></li>
+                  <li key={label}><a href={href} className={footerLink}>{label}</a></li>
                 ))}
               </ul>
             </nav>

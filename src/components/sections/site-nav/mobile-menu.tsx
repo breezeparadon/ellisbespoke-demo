@@ -43,7 +43,7 @@ export function MobileMenu() {
             <nav aria-label="Menu" className="mx-auto max-w-lg py-8">
               <ul>
                 {links.map(({ href, label }) => (
-                  <li key={href} className="border-b border-line">
+                  <li key={label} className="border-b border-line">
                     <Dialog.Close asChild>
                       <a href={href} className="block py-2 font-display text-[clamp(1.75rem,5vw,2.5rem)] leading-tight decoration-orange decoration-2 underline-offset-4 hover:underline focus-visible:underline active:underline">
                         {label}

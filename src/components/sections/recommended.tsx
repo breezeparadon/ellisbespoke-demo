@@ -40,7 +40,7 @@ export function Recommended() {
           const nameId = `${id}-product-${index + 1}`;
 
           return (
-            <RailCard key={href}>
+            <RailCard key={name}>
               <a href={href} className="group block rounded-lg" aria-labelledby={nameId}>
                 <RailImage>
                   <Image

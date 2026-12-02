@@ -11,7 +11,7 @@ export function SiteNav() {
       <nav className="container-page grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-4">
         <ul className="hidden items-center gap-3 lg:flex xl:gap-5">
           {nav.left.map(({ label, href }) => (
-            <li key={href}><a href={href} className={linkClass}>{label}</a></li>
+            <li key={label}><a href={href} className={linkClass}>{label}</a></li>
           ))}
         </ul>
         <a
@@ -24,7 +24,7 @@ export function SiteNav() {
         <div className="col-start-3 row-start-1 flex items-center justify-end gap-5">
           <ul className="hidden items-center gap-5 lg:flex">
             {nav.right.map(({ label, href }) => (
-              <li key={href}><a href={href} className={linkClass}>{label}</a></li>
+              <li key={label}><a href={href} className={linkClass}>{label}</a></li>
             ))}
           </ul>
           <span className="hidden rounded-full border border-current px-2.5 py-0.5 text-[0.625rem] font-semibold tracking-[0.08em] lg:inline-block">EN</span>
