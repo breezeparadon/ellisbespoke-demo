@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
+import { InstagramIcon } from "@/components/shared/instagram-icon";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { community } from "@/content/home";
@@ -33,11 +33,14 @@ export function Community() {
               {...image}
               alt={image.alt}
               sizes="(min-width: 1320px) 292px, (min-width: 1024px) calc((100vw - 152px) / 4), calc((100vw - 56px) / 2)"
-              className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-expo motion-safe:group-hover/look:scale-[1.04]"
+              className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-expo motion-safe:group-hover/look:scale-[1.04] motion-safe:group-focus-visible/look:scale-[1.04]"
             />
-            <span aria-hidden="true" className="absolute right-2 bottom-2 left-2 flex min-h-9 items-center justify-between gap-1.5 bg-deep-blue/70 px-2.5 py-2 text-xs font-medium text-light-green opacity-0 group-focus-visible/look:opacity-100 group-hover/look:opacity-100 motion-safe:transition-opacity motion-safe:duration-500 motion-safe:ease-expo sm:right-3 sm:bottom-3 sm:left-3 sm:px-3">
-              {instagramLabel}
-              <ArrowUpRight className="size-4 shrink-0" />
+            <span
+              aria-hidden="true"
+              className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-paper/90 px-3 py-2 text-xs font-semibold text-deep-blue backdrop-blur-sm group-hover/look:bg-light-green group-focus-visible/look:bg-light-green"
+            >
+              <InstagramIcon className="size-4 shrink-0" />
+              {community.chip}
             </span>
           </a>
         ))}
