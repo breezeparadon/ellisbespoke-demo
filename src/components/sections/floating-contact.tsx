@@ -17,18 +17,12 @@ export function FloatingContact() {
           <li key={kind} className={styles.item}>
             <a
               href={href}
-              aria-label={label}
               target={kind === "phone" ? undefined : "_blank"}
               rel={kind === "phone" ? undefined : "noopener"}
-              className="relative grid size-12 place-items-center rounded-full bg-deep-blue text-light-green hover:bg-light-green hover:text-deep-blue focus-visible:bg-light-green focus-visible:text-deep-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-blue lg:focus-visible:outline-light-green"
+              className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm text-ink hover:bg-sand focus-visible:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-blue"
             >
-              <Icon aria-hidden="true" size={20} color="currentColor" />
-              <span
-                aria-hidden="true"
-                className={`${styles.chip} pointer-events-none absolute top-1/2 right-full mr-3 w-max max-w-[calc(100vw-6rem-env(safe-area-inset-right)-env(safe-area-inset-left))] -translate-y-1/2 rounded-full bg-paper px-4 py-2 text-left text-[13px] leading-5 font-semibold text-deep-blue shadow-sm lg:mr-[18px]`}
-              >
-                {label}
-              </span>
+              <Icon aria-hidden="true" size={18} color="currentColor" className="shrink-0 text-deep-blue" />
+              {label}
             </a>
           </li>
         );

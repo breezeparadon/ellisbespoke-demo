@@ -1,7 +1,7 @@
 "use client";
 
 import { MessageCircleMore, X } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import styles from "./contact-dock.module.css";
 
 export function ContactDock({ label, children }: { label: string; children: ReactNode }) {
@@ -10,6 +10,8 @@ export function ContactDock({ label, children }: { label: string; children: Reac
   const dock = useRef<HTMLDivElement>(null);
   const threshold = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const listId = useId();
 
   useEffect(() => {
@@ -22,7 +24,10 @@ export function ContactDock({ label, children }: { label: string; children: Reac
 
       shown = next;
       setVisible(next);
-      if (!next) setOpen(false);
+      if (!next) {
+        cancelHoverClose();
+        setOpen(false);
+      }
     }
 
     function measure() {
@@ -30,37 +35,33 @@ export function ContactDock({ label, children }: { label: string; children: Reac
       update();
     }
 
-    const desktop = window.matchMedia("(min-width: 64rem)");
-    const resetMenu = () => setOpen(false);
-
     measure();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", measure);
-    desktop.addEventListener("change", resetMenu);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", measure);
-      desktop.removeEventListener("change", resetMenu);
+      cancelHoverClose();
     };
   }, []);
 
   useEffect(() => {
     if (!open) return;
 
-    function close() {
-      setOpen(false);
-      trigger.current?.focus({ preventScroll: true });
-    }
-
     function onClick(event: MouseEvent) {
-      if (event.target instanceof Node && !dock.current?.contains(event.target)) close();
+      if (event.target instanceof Node && !dock.current?.contains(event.target)) {
+        cancelHoverClose();
+        setOpen(false);
+      }
     }
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape" || event.defaultPrevented) return;
 
       event.preventDefault();
-      close();
+      cancelHoverClose();
+      setOpen(false);
+      trigger.current?.focus({ preventScroll: true });
     }
 
     document.addEventListener("click", onClick, true);
@@ -71,13 +72,46 @@ export function ContactDock({ label, children }: { label: string; children: Reac
     };
   }, [open]);
 
+  function cancelHoverClose() {
+    if (closeTimer.current === null) return;
+
+    clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  }
+
+  function onPointerEnter(event: PointerEvent<HTMLDivElement>) {
+    if (!visible || event.pointerType === "touch" || event.buttons !== 0 ||
+        !window.matchMedia("(any-hover: hover)").matches) return;
+
+    cancelHoverClose();
+    setOpen(true);
+  }
+
+  function onPointerLeave(event: PointerEvent<HTMLDivElement>) {
+    if (!open || event.pointerType === "touch") return;
+
+    cancelHoverClose();
+    closeTimer.current = setTimeout(() => {
+      closeTimer.current = null;
+      if (!panel.current?.contains(document.activeElement)) setOpen(false);
+    }, 120);
+  }
+
   return (
     <div
       ref={dock}
       data-visible={visible}
       data-open={open}
-      className={`${styles.dock} group fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 lg:right-[max(1.5rem,env(safe-area-inset-right))] lg:bottom-[max(1.5rem,env(safe-area-inset-bottom))]`}
+      className={`${styles.dock} group fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40`}
       inert={!visible}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          cancelHoverClose();
+          setOpen(false);
+        }
+      }}
     >
       <span ref={threshold} aria-hidden="true" className="pointer-events-none invisible absolute h-[60svh]" />
       <button
@@ -85,16 +119,31 @@ export function ContactDock({ label, children }: { label: string; children: Reac
         type="button"
         aria-controls={listId}
         aria-expanded={open}
-        onClick={() => setOpen((current) => !current)}
-        className={`${styles.shadow} relative grid size-14 place-items-center rounded-full bg-deep-blue text-light-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-blue lg:hidden`}
+        onClick={() => {
+          cancelHoverClose();
+          setOpen((current) => !current);
+        }}
+        className={`${styles.shadow} grid size-12 cursor-pointer place-items-center rounded-full border border-line bg-paper text-deep-blue hover:border-deep-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-blue`}
       >
         <span className="sr-only">{label}</span>
-        <MessageCircleMore aria-hidden="true" className="col-start-1 row-start-1 size-6 group-data-[open=true]:rotate-45 group-data-[open=true]:opacity-0 motion-safe:transition-[rotate,opacity] motion-safe:duration-250 motion-safe:ease-expo" />
-        <X aria-hidden="true" className="col-start-1 row-start-1 size-6 -rotate-45 opacity-0 group-data-[open=true]:rotate-0 group-data-[open=true]:opacity-100 motion-safe:transition-[rotate,opacity] motion-safe:duration-250 motion-safe:ease-expo" />
+        <MessageCircleMore aria-hidden="true" size={20} strokeWidth={1.75} className={`${styles.icon} col-start-1 row-start-1 group-data-[open=true]:rotate-45 group-data-[open=true]:opacity-0`} />
+        <X aria-hidden="true" size={20} strokeWidth={1.75} className={`${styles.icon} col-start-1 row-start-1 -rotate-45 opacity-0 group-data-[open=true]:rotate-0 group-data-[open=true]:opacity-100`} />
       </button>
-      <div className={`${styles.panel} max-lg:absolute max-lg:right-1 max-lg:bottom-full max-lg:mb-3 lg:rounded-full lg:bg-deep-blue lg:p-1.5`}>
-        <span aria-hidden="true" className={`${styles.spark} mx-auto mt-1.5 mb-1.5 hidden size-1.5 rounded-full bg-orange lg:block`} />
-        <ul id={listId} className="flex flex-col gap-2 lg:gap-0">
+      <div
+        ref={panel}
+        className={`${styles.panel} absolute right-0 bottom-full w-60 origin-bottom-right pb-3`}
+        inert={!visible || !open}
+        onClick={(event) => {
+          if (!(event.target instanceof Element) || !event.target.closest("a[href]")) return;
+
+          cancelHoverClose();
+          setOpen(false);
+          if (panel.current?.contains(document.activeElement)) {
+            trigger.current?.focus({ preventScroll: true });
+          }
+        }}
+      >
+        <ul id={listId} className={`${styles.shadow} rounded-2xl border border-line bg-paper p-1.5`}>
           {children}
         </ul>
       </div>
