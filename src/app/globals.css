@@ -3,13 +3,22 @@
 
 /* ── Tokens: see DESIGN.md §1. Never hard-code hex in components. ── */
 :root {
+  /* ELLIS CI palette (docs/design/ci-palette.png) — the only brand colors. */
+  --ink: #141414; /* BLACK  C73 M67 Y65 K82 */
+  --deep-blue: #2d4956; /* DEEP BLUE C84 M61 Y49 K34 */
+  --light-green: #d5e387; /* LIGHT GREEN C19 M0 Y60 K0 */
+  --orange: #e94524; /* VIVID ORANGE C2 M88 Y100 K0 — accents only, ≥24px text or graphics */
+  --cream: #f1cdb1; /* CREAM C4 M20 Y29 K0 — small accents / tints */
+
+  /* neutrals + derived tints (not brand colors themselves) */
   --paper: #ffffff;
-  --ink: #141414;
   --stone: #5f5f5f;
   --line: #e6e3de;
-  --sand: #efe6d6;
-  --petrol: #2d4956;
-  --lime: #d5e387;
+  --sand: color-mix(in oklab, var(--cream) 30%, white); /* image placeholders, soft bands */
+
+  /* legacy aliases — keep components compiling; prefer the CI names above */
+  --petrol: var(--deep-blue);
+  --lime: var(--light-green);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -18,7 +27,7 @@
   --muted: var(--sand);
   --muted-foreground: var(--stone);
   --border: var(--line);
-  --ring: var(--petrol);
+  --ring: var(--deep-blue);
   --radius: 0.5rem;
 }
 
@@ -39,6 +48,10 @@
   --color-sand: var(--sand);
   --color-petrol: var(--petrol);
   --color-lime: var(--lime);
+  --color-deep-blue: var(--deep-blue);
+  --color-light-green: var(--light-green);
+  --color-orange: var(--orange);
+  --color-cream: var(--cream);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: var(--radius);

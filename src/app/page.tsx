@@ -22,7 +22,7 @@ export default function Home() {
         <Hero />
         <Recommended />
         <HowItWorks />
-        <RevealStack under={<Values />} underClassName="bg-sand">
+        <RevealStack under={<Values />} underClassName="bg-deep-blue">
           <About />
         </RevealStack>
         <Experience />
