@@ -11,6 +11,7 @@ import { SiteNav } from "@/components/sections/site-nav";
 import { Store } from "@/components/sections/store";
 import { Values } from "@/components/sections/values";
 import { JsonLd } from "@/components/shared/json-ld";
+import { RevealStack } from "@/components/shared/reveal-stack";
 
 export default function Home() {
   return (
@@ -21,8 +22,9 @@ export default function Home() {
         <Hero />
         <Recommended />
         <HowItWorks />
-        <About />
-        <Values />
+        <RevealStack under={<Values />} underClassName="bg-sand">
+          <About />
+        </RevealStack>
         <Experience />
         <Store />
         <Community />

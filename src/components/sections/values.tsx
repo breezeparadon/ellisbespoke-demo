@@ -7,7 +7,7 @@ export function Values() {
   const titleId = `${values.id}-title`;
 
   return (
-    <Section id={values.id} aria-labelledby={titleId} className="bg-linear-to-b from-paper to-sand">
+    <Section id={values.id} aria-labelledby={titleId} className="bg-sand">
       <h2 id={titleId} className="text-center text-[1.75rem] text-ink">{values.heading}</h2>
       <ul role="list" className="mt-9 grid gap-7 border-t border-line pt-8 md:grid-cols-3 lg:mt-12 lg:gap-12 lg:pt-10">
         {values.items.map((item, index) => (
