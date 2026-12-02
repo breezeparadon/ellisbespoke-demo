@@ -94,7 +94,12 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+  }
+  /* Anchor offset under the fixed nav. Do NOT use html scroll-padding: Motion's useScroll runs on
+     native ViewTimeline, which treats scroll-padding as a viewport inset — every scene would start
+     80px late (hero copy blurred at scrollY 0). scroll-margin has no such side effect. */
+  [id] {
+    scroll-margin-top: 5rem;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
