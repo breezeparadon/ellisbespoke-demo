@@ -70,7 +70,16 @@ export function RevealStack({
       >
         {children}
       </motion.div>
-      <div ref={bottom} className={cn(on ? "sticky bottom-0 z-0" : "relative", underClassName)}>
+      {/* before: extends the slot's background up behind the top sheet, so its rounded
+          bottom corners show `under`'s color instead of the page (no height change). */}
+      <div
+        ref={bottom}
+        className={cn(
+          on ? "sticky bottom-0 z-0" : "relative",
+          "before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-12 before:bg-inherit",
+          underClassName,
+        )}
+      >
         <motion.div style={on ? { scale, opacity, y } : undefined}>{under}</motion.div>
       </div>
     </div>
