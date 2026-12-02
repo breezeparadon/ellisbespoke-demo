@@ -1,0 +1,27 @@
+# Development only (next dev + hot reload).
+#
+#   docker compose up -d          start  → http://localhost:3500
+#   docker compose logs -f web    follow logs
+#   docker compose down           stop
+#
+# Host port 3500 (portfoliobreeze 3000, another project 3300, yhokportfolio 3400).
+# Rebuild only after changing package.json / package-lock.json:
+#   docker compose up -d --build --renew-anon-volumes
+name: ellisbespoke
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: ellisbespoke-dev
+    container_name: ellisbespoke-dev
+    ports:
+      - "3500:3000"
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    restart: unless-stopped
