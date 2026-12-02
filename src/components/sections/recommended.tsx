@@ -16,7 +16,7 @@ export function Recommended() {
       aria-labelledby={`${id}-title`}
       contained={false}
       padded={false}
-      className="z-10 bg-paper motion-safe:lg:-mt-[80svh]"
+      className="z-10 bg-paper motion-safe:lg:-mt-[20svh]"
     >
       <CollectionRail
         heading={

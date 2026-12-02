@@ -96,8 +96,8 @@ export const howItWorks = {
   heading: "From your measurements to your door in four steps", // h2
   steps: [
     { title: "Choose your style", body: "Pick the silhouette for your style and occasion — classic or oversized blazers, cropped cuts and vests.", icon: `${IMG}/home/how-it-works-step1.png` },
-    { title: "Customize your fit", body: "Start from the standard size closest to your measurements. Selected styles let you fine-tune shoulder width, sleeve length and garment length.", icon: `${IMG}/home/how-it-works-step2.png` },
-    { title: "Make it yours", body: "Choose the fabric, lining and buttons that make the piece uniquely yours.", icon: `${IMG}/home/how-it-works-step3.png` },
+    { title: "Customize your fit", body: "Start from the standard size closest to your measurements. Selected styles let you fine-tune shoulder width, sleeve length and garment length.", icon: `${IMG}/home/how-it-works-step3.png` },
+    { title: "Make it yours", body: "Choose the fabric, lining and buttons that make the piece uniquely yours.", icon: `${IMG}/home/how-it-works-step2.png` },
     { title: "Made & delivered", body: "Your piece is made to your selections, inspected for quality and delivered to your door.", icon: `${IMG}/home/how-it-works-step4.png` },
   ],
 };

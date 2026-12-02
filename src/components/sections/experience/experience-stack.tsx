@@ -69,10 +69,10 @@ export function ExperienceStack({ heading, frames }: {
             <span className="font-display text-3xl leading-none text-ink">{formatNumber(active + 1)}</span>
             <span>/ {formatNumber(frames.length)}</span>
           </p>
-          <ul role="list" className="space-y-3">
+          <ul aria-hidden="true" className="space-y-3">
             {frames.map(({ title }, index) => (
               <li key={title} className={cn("border-l pl-3", active === index ? "border-petrol text-ink" : "border-line text-stone")}>
-                <h3 className="font-sans text-sm leading-snug font-medium">{title}</h3>
+                <p className="text-sm leading-snug font-medium">{title}</p>
               </li>
             ))}
           </ul>
