@@ -93,13 +93,13 @@ export function CollectionRail({ heading, children }: { heading: ReactNode; chil
         <div
           ref={viewport}
           onFocusCapture={revealFocusedCard}
-          className="min-w-0 snap-x snap-mandatory overflow-x-auto scroll-px-1 overscroll-x-contain lg:overflow-visible group-data-[pinned=true]/rail:overflow-clip"
+          className="min-w-0 snap-x snap-mandatory overflow-x-auto scroll-px-1 overscroll-x-contain lg:overflow-visible group-data-[pinned=true]/rail:overflow-clip group-data-[pinned=true]/rail:-mr-[calc(max(0px,(100vw-82.5rem)/2)+2.5rem)]"
         >
           <RailPosition.Provider value={{ pinned, x, viewportWidth }}>
             <motion.div
               ref={track}
               style={{ x: pinned ? x : 0 }}
-              className="relative flex w-max gap-4 p-1 lg:grid lg:w-full lg:grid-cols-3 lg:gap-6 group-data-[pinned=true]/rail:flex group-data-[pinned=true]/rail:w-max"
+              className="relative flex w-max gap-4 p-1 lg:grid lg:w-full lg:grid-cols-3 lg:gap-6 group-data-[pinned=true]/rail:flex group-data-[pinned=true]/rail:w-max group-data-[pinned=true]/rail:pr-[calc(max(0px,(100vw-82.5rem)/2)+2.5rem)]"
             >
               {children}
             </motion.div>
