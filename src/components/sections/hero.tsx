@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { hero } from "@/content/home";
 import { HeroScene } from "./hero/hero-scene";
-import styles from "./hero/hero-scene.module.css";
 
 export function Hero() {
   const titleId = `${hero.id}-title`;
@@ -11,27 +10,23 @@ export function Hero() {
   return (
     <section id={hero.id} aria-labelledby={titleId} className="bg-ink text-paper">
       <HeroScene
+        caption={hero.sub}
         photo={
-          <>
-            <Image
-              src={hero.image.src}
-              alt={hero.image.alt}
-              width={hero.image.width}
-              height={hero.image.height}
-              preload
-              sizes="100vw"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-ink/95 via-ink/60 to-ink/10" />
-          </>
+          <Image
+            src={hero.image.src}
+            alt={hero.image.alt}
+            width={hero.image.width}
+            height={hero.image.height}
+            preload
+            sizes="100vw"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
+          />
         }
       >
         <p className="eyebrow mb-5 text-paper">{hero.kicker}</p>
-        <h1 id={titleId} className="font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] text-paper">
+        <h1 id={titleId} className="font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] tracking-[-0.01em] text-paper">
           {titleLines.map((line) => (
-            <span key={line} className="block overflow-hidden pb-[0.08em]">
-              <span className={styles.titleLine}>{line}</span>{" "}
-            </span>
+            <span key={line} className="block">{line}{" "}</span>
           ))}
         </h1>
         <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper sm:max-w-none sm:text-base">{hero.sub}</p>
