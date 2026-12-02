@@ -18,9 +18,9 @@ export const site = {
   name: "ELLIS",
   legalName: "ELLIS Bespoke Co., Ltd.",
   url: "https://www.ellisbespoke.com",
-  title: "Made-to-Order Women's Suits & Blazers in Bangkok | ELLIS",
+  title: "Women's Suits Tailored to Your Body | Ellis Suit",
   description:
-    "Made-to-order women's suits, blazers and vests, cut on patterns designed for women. Choose your style, fit, fabric and buttons online or at our Sukhumvit studio in Bangkok.",
+    "Ellis Suit — modern women's suits, blazers and vests, tailored to the female body. Choose your fabric, lapel and buttons, measure online, delivered to your door.",
   address: {
     street: "2156 Sukhumvit Road, Phra Khanong Tai",
     district: "Phra Khanong",

@@ -15,7 +15,7 @@ Techniques are taken from `/home/breezedev/portfoliobreeze` (read-only; see its
 - Non-scrubbed transitions: `ease-expo` = `cubic-bezier(0.16,1,0.3,1)`, 0.5–0.9s.
 - Never set `scroll-padding` on `html` (native ViewTimeline treats it as a viewport inset → every
   `useScroll` progress is offset). Use `scroll-margin-top` on targets for anchor offsets.
-- The **window** scrolls (unlike the live site's inner scroll div). No smooth-scroll library.
+- The **window** scrolls (unlike the live site's inner scroll div). Smooth wheel scrolling = Lenis (`components/shared/smooth-scroll.tsx`, lead-owned); the window still scrolls natively, so useScroll/sticky are unaffected. Never add `scroll-behavior: smooth`; for programmatic scrolls use `window.scrollTo` (Lenis syncs).
 - Server HTML shows the final readable state for above-the-fold copy (no `opacity:0` hero h1).
 - Section components stay Server Components; put motion in a thin `"use client"` child file in
   `sections/<name>/`.

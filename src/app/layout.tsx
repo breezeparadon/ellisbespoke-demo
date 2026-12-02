@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Serif_Text, Montserrat } from "next/font/google";
+import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { site } from "@/content/home";
 import "./globals.css";
 
@@ -28,7 +29,10 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <body className="min-h-svh">{children}</body>
+      <body className="min-h-svh">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }
