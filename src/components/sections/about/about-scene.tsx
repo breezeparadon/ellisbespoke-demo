@@ -69,7 +69,7 @@ export function AboutScene({ wordmark, paragraphs, heading, action, collage, scr
   const letterProgress = useScroll({ target: letters, offset: ["start end", "end 30%"] }).scrollYProgress;
   const photoProgress = useScroll({ target: photo, offset: ["start end", "end start"] }).scrollYProgress;
   const wordmarkX = useTransform(scrollYProgress, [0, 1], ["8%", "-8%"]);
-  const scriptX = useTransform(scrollYProgress, [0, 1], ["0%", "-15%"]);
+  const scriptX = useTransform(scrollYProgress, [0, 1], ["6%", "-6%"]);
   const photoClip = useTransform(photoProgress, [0, 0.45], ["inset(0 0 100% 0)", "inset(0 0 0% 0)"]);
   const photoY = useTransform(photoProgress, [0, 1], [60, -60]);
 
@@ -104,7 +104,7 @@ export function AboutScene({ wordmark, paragraphs, heading, action, collage, scr
 
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none mt-12 opacity-70 lg:mt-20 lg:motion-safe:[@media(scripting:enabled)]:translate-x-(--script-x)"
+        className="pointer-events-none mx-auto mt-12 w-full max-w-5xl opacity-70 lg:mt-20 lg:motion-safe:[@media(scripting:enabled)]:translate-x-(--script-x)"
         style={{ "--script-x": scriptX } as MotionStyle}
       >
         {script}
